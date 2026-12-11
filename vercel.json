@@ -1,6 +1,26 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)*.md' ':(exclude)**/*.md' ':(exclude).github/**' ':(exclude).claude/**' ':(exclude).vscode/**' ':(exclude)tests/**' ':(exclude)**/__tests__/**' ':(exclude)**/*.test.*' ':(exclude)**/*.spec.*'",
+  "redirects": [
+    { "source": "/", "destination": "https://spark-apps.co/gaming", "permanent": true },
+    { "source": "/index.html", "destination": "https://spark-apps.co/gaming", "permanent": true },
+    { "source": "/team.html", "destination": "https://spark-apps.co/gaming/team", "permanent": true },
+    {
+      "source": "/careers.html",
+      "destination": "https://spark-apps.co/gaming/careers",
+      "permanent": true
+    },
+    {
+      "source": "/about-content.html",
+      "destination": "https://spark-apps.co/about",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://spark-apps.co/sitemap.xml",
+      "permanent": true
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "*": false,
