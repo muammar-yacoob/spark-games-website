@@ -6,24 +6,34 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is the Spark Games website - a static HTML site showcasing games and developer tools. The site uses a modular approach with separate content files loaded dynamically via JavaScript.
 
-## There are two Spark sites. This is one of them.
+## THIS SITE IS BEING SHUT DOWN. Its games half already moved.
 
-The newer **spark-apps-website** repo (`~/projects/spark-apps-website`) serves
-**https://spark-apps.co** - a Next.js site on Vercel. It is not a replacement for
-this one and this repo is not deprecated. The two split by subject:
+December 2026: **spark-games.co.uk is being retired.** The parts worth keeping
+were moved to the **spark-apps-website** repo (`~/projects/spark-apps-website`,
+https://spark-apps.co), under **`/gaming`**:
 
-| | spark-games.co.uk (here) | spark-apps.co |
-|---|---|---|
-| Owns | Games, Unity/Blender dev tools, and the pre-2026 back-catalogue | Apps, SaaS, developer tooling |
-| Stack | Static HTML/SASS, GitHub Pages | Next.js, Vercel |
-| Catalogue source | `products.json` | `lib/data/apps.ts` |
+| Moved from here | Now lives at |
+|---|---|
+| `products.json` -> Games + Game Dev Tools categories | `lib/data/games.ts` + `app/gaming` |
+| `team.json`, `careers.html` | `lib/data/team.ts` + `app/gaming/team`, `app/gaming/careers` |
+| The apply modal, `assets/js/form-handler.js`, `api/send-email.js` | `app/gaming/_components/ApplyModal.tsx` + `app/api/gaming/apply` |
+| `images/` and `images/Team/` | `public/imgs/gaming/` |
 
-**Every product belongs to exactly one of the two.** Both sites used to list Full
-House, Bottled, QuickPeek, Spark AI, PicLet, VidLet and Flexcel; those entries
-were removed from here in favour of spark-apps.co, which took the Mobile Apps
-category with them. Before adding a product to `products.json`, check it is not
-already in the other repo's `lib/data/apps.ts`, and vice versa. Each site links
-to the other from its nav.
+**Do not add anything new to this repo.** New games and Unity/Blender tools go
+in the other repo's `lib/data/games.ts`; everything else goes in its
+`lib/data/apps.ts`. Edits to the team, the vacancy or the application form made
+here reach nobody.
+
+**Still only here**, and lost when the domain goes unless moved too: the SaaS
+Apps and Others categories (SusuFun, DailyNuggets, 3DSpriter), the About
+section with its Unity WebGL 3D portfolio iframe, and the seasonal Unity Asset
+Store affiliate banner.
+
+Before the DNS is dropped, `/`, `/team.html` and `/careers.html` want
+redirects to `https://spark-apps.co/gaming`, `/gaming/team` and
+`/gaming/careers` so existing shares and search results still resolve. GitHub
+Pages cannot 301, so that needs either meta-refresh pages here or the domain
+pointed at Vercel.
 
 ## Architecture
 
@@ -52,11 +62,14 @@ to the other from its nav.
 
 ## Deployment
 
-The site is deployed to GitHub Pages via GitHub Actions:
-- Workflow: `.github/workflows/deploy_website.yml`
-- Deploys on push to `main` branch
-- Replaces Resend API key placeholder during deployment
-- DNS configured to point to GitHub Pages (see README.md)
+**Vercel**, on push to `main`. The GitHub Pages workflow was deleted and the
+`CNAME` file and README DNS table are leftovers from it: the domain resolves
+to Vercel now, which is what makes the 301s in `vercel.json` possible at all.
+Pages could not have issued a real redirect.
+
+`api/send-email.js` is dead. It was a Resend function and Resend is no longer
+used anywhere; the live application form is `/api/gaming/apply` in the other
+repo, which sends through Bottled.
 
 ## Development Commands
 
